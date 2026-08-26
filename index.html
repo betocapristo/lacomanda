@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>La Comanda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root {
+  --paper: #EDE8D6;
+  --paper-2: #F7F3E4;
+  --ink: #262920;
+  --ink-soft: #6B6A55;
+  --yerba: #3E5C2E;
+  --yerba-deep: #2A4020;
+  --yerba-contrast: #F7F3E4;
+  --bombilla: #A85A1D;
+  --line: #D3C7A0;
+  --shadow: rgba(38,41,32,0.12);
+  --focus: #3E5C2E;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #1B1D15;
+    --paper-2: #24261C;
+    --ink: #EDE7D2;
+    --ink-soft: #A9A68C;
+    --yerba: #7FA85E;
+    --yerba-deep: #4B6B3A;
+    --yerba-contrast: #1B1D15;
+    --bombilla: #E2914F;
+    --line: #3A3B2E;
+    --shadow: rgba(0,0,0,0.4);
+    --focus: #7FA85E;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #1B1D15;
+  --paper-2: #24261C;
+  --ink: #EDE7D2;
+  --ink-soft: #A9A68C;
+  --yerba: #7FA85E;
+  --yerba-deep: #4B6B3A;
+  --yerba-contrast: #1B1D15;
+  --bombilla: #E2914F;
+  --line: #3A3B2E;
+  --shadow: rgba(0,0,0,0.4);
+  --focus: #7FA85E;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Work Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+h1 { font-family: 'Bricolage Grotesque', 'Work Sans', system-ui, sans-serif; text-wrap: balance; margin: 0 0 1.1rem; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.shell { max-width: 480px; margin: 0 auto; padding: 1.25rem 1.1rem 3rem; }
+
+.topbar { padding: 0.25rem 0 1.5rem; }
+.brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--yerba-deep); letter-spacing: -0.01em; }
+
+.form-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; display: flex; flex-direction: column; gap: 1.1rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--ink-soft); }
+.field input, .field textarea {
+  font-family: 'Work Sans', sans-serif; font-size: 1rem; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; padding: 0.65rem 0.75rem; resize: vertical;
+}
+.field input:focus, .field textarea:focus { border-color: var(--yerba); }
+
+.items { display: flex; flex-direction: column; gap: 0.15rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.3rem 0; }
+.stepper-row { display: flex; align-items: center; justify-content: space-between; padding: 0.55rem 0.1rem; }
+.stepper-label { font-size: 1rem; }
+.stepper { display: flex; align-items: center; gap: 0.75rem; }
+.stepper-btn {
+  width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--line); background: var(--paper);
+  font-size: 1.1rem; color: var(--yerba-deep); display: flex; align-items: center; justify-content: center;
+}
+.stepper-btn:active { background: var(--yerba); color: var(--yerba-contrast); }
+.stepper-count { font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; min-width: 1.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+
+.notice { font-size: 0.88rem; padding: 0.7rem 0.85rem; border-radius: 8px; margin: 0; background: var(--paper); border: 1px solid var(--bombilla); color: var(--ink); }
+
+.btn-primary {
+  background: var(--yerba); color: var(--yerba-contrast); border: none; border-radius: 10px;
+  padding: 0.85rem 1rem; font-size: 1rem; font-weight: 600; width: 100%;
+}
+.btn-primary:disabled { opacity: 0.6; }
+.btn-secondary {
+  background: transparent; color: var(--yerba-deep); border: 1px solid var(--yerba); border-radius: 10px;
+  padding: 0.75rem 1rem; font-size: 0.95rem; font-weight: 600; width: 100%;
+}
+.btn-whatsapp {
+  display: block; text-align: center; text-decoration: none; box-sizing: border-box;
+  background: var(--yerba); color: var(--yerba-contrast); border-radius: 10px;
+  padding: 0.85rem 1rem; font-size: 1rem; font-weight: 600; width: 100%;
+}
+
+.confirm { text-align: center; padding: 2rem 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
+.confirm-mark { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--yerba-deep); margin: 0 0 0.6rem; }
+.confirm-name { font-weight: 600; margin: 0; }
+.confirm-items { font-family: 'IBM Plex Mono', monospace; font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+.confirm-notes { font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 0.6rem; font-style: italic; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+
+  // ----------------------------------------------------------------
+  // Poné acá el WhatsApp de quien sirve: código de país + número,
+  // solo dígitos, sin "+", espacios ni guiones. Ejemplo Argentina:
+  // '5491112345678'  (54 = país, 9 = celular, 11 = área, resto = número)
+  // ----------------------------------------------------------------
+  var SERVER_PHONE = '';
+
+  var app = document.getElementById('app');
+
+  var MENU = [
+    { key: 'cafe', label: 'Café' },
+    { key: 'te', label: 'Té' },
+    { key: 'mate', label: 'Mate' },
+    { key: 'agua', label: 'Agua' }
+  ];
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function itemsSummary(items) {
+    return MENU.filter(function (m) { return items[m.key] > 0; })
+      .map(function (m) { return items[m.key] + ' ' + m.label.toLowerCase(); })
+      .join(' · ');
+  }
+
+  function whatsappLink(phone, text) {
+    var digits = String(phone).replace(/\D/g, '');
+    return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(text);
+  }
+
+  function buildWhatsAppMessage(order) {
+    var summary = itemsSummary(order.items) || 'sin detalle';
+    var notesPart = order.notes ? ' — ' + order.notes : '';
+    var time = new Date(order.createdAt).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    return 'Pedido de ' + order.name + ': ' + summary + notesPart + '\n(' + time + ' · La Comanda)';
+  }
+
+  function topbar() {
+    return '<div class="topbar"><span class="brand">La Comanda</span></div>';
+  }
+
+  function renderForm(draft, message) {
+    var stepperRows = MENU.map(function (m) {
+      return '<div class="stepper-row">' +
+        '<span class="stepper-label">' + m.label + '</span>' +
+        '<span class="stepper">' +
+        '<button type="button" class="stepper-btn" data-key="' + m.key + '" data-delta="-1" aria-label="Sacar uno de ' + m.label + '">–</button>' +
+        '<span class="stepper-count" id="count-' + m.key + '">' + draft.items[m.key] + '</span>' +
+        '<button type="button" class="stepper-btn" data-key="' + m.key + '" data-delta="1" aria-label="Agregar uno de ' + m.label + '">+</button>' +
+        '</span>' +
+        '</div>';
+    }).join('');
+
+    app.innerHTML =
+      '<div class="shell">' +
+      topbar() +
+      '<h1>Hacer un pedido</h1>' +
+      '<div class="form-card">' +
+      '<label class="field">' +
+      '<span>¿Quién pide? (nombre o sala)</span>' +
+      '<input type="text" id="order-name" placeholder="Ej: Sala 2 · Marina" value="' + escapeHtml(draft.name) + '" autocomplete="off">' +
+      '</label>' +
+      '<div class="items">' + stepperRows + '</div>' +
+      '<label class="field">' +
+      '<span>Notas (opcional)</span>' +
+      '<textarea id="order-notes" rows="2" placeholder="Ej: el café con leche, el té sin azúcar">' + escapeHtml(draft.notes) + '</textarea>' +
+      '</label>' +
+      (message ? '<p class="notice">' + escapeHtml(message) + '</p>' : '') +
+      '<button type="button" class="btn-primary" id="submit-order">Enviar pedido</button>' +
+      '</div>' +
+      '</div>';
+
+    Array.prototype.forEach.call(app.querySelectorAll('.stepper-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-key');
+        var delta = parseInt(btn.getAttribute('data-delta'), 10);
+        draft.items[key] = Math.max(0, Math.min(9, draft.items[key] + delta));
+        document.getElementById('count-' + key).textContent = draft.items[key];
+      });
+    });
+    document.getElementById('order-name').addEventListener('input', function (e) { draft.name = e.target.value; });
+    document.getElementById('order-notes').addEventListener('input', function (e) { draft.notes = e.target.value; });
+    document.getElementById('submit-order').addEventListener('click', function () { handleSubmit(draft); });
+  }
+
+  function handleSubmit(draft) {
+    var total = MENU.reduce(function (sum, m) { return sum + draft.items[m.key]; }, 0);
+    if (!draft.name.trim()) { renderForm(draft, 'Contanos quién pide.'); return; }
+    if (total === 0) { renderForm(draft, 'Elegí al menos algo para pedir.'); return; }
+
+    var order = {
+      name: draft.name.trim(),
+      items: { cafe: draft.items.cafe, te: draft.items.te, mate: draft.items.mate, agua: draft.items.agua },
+      notes: draft.notes.trim(),
+      createdAt: Date.now()
+    };
+    renderConfirmation(order);
+  }
+
+  function renderConfirmation(order) {
+    var whatsappHtml = SERVER_PHONE
+      ? '<a class="btn-whatsapp" target="_blank" rel="noopener" href="' + escapeHtml(whatsappLink(SERVER_PHONE, buildWhatsAppMessage(order))) + '">Avisar por WhatsApp</a>'
+      : '<p class="notice">Todavía no se configuró el WhatsApp de quien sirve en esta página.</p>';
+    app.innerHTML =
+      '<div class="shell">' +
+      topbar() +
+      '<div class="confirm">' +
+      '<p class="confirm-mark">Pedido listo</p>' +
+      '<p class="confirm-name">' + escapeHtml(order.name) + '</p>' +
+      '<p class="confirm-items">' + escapeHtml(itemsSummary(order.items) || 'Sin detalle') + '</p>' +
+      (order.notes ? '<p class="confirm-notes">' + escapeHtml(order.notes) + '</p>' : '') +
+      whatsappHtml +
+      '<button type="button" class="btn-secondary" id="another-order">Hacer otro pedido</button>' +
+      '</div>' +
+      '</div>';
+    document.getElementById('another-order').addEventListener('click', function () {
+      renderForm({ name: '', items: { cafe: 0, te: 0, mate: 0, agua: 0 }, notes: '' }, '');
+    });
+  }
+
+  renderForm({ name: '', items: { cafe: 0, te: 0, mate: 0, agua: 0 }, notes: '' }, '');
+})();
+</script>
+</body>
+</html>
